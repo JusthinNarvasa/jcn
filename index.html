@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Civil Service Exam Simulator | Choose Coverage</title>
+  <link rel="shortcut icon" type="image/x-icon" href="images/icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<button id="logoutBtnGlobal" class="logout-global-btn hidden">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path>
+    <polyline points="17 16 21 12 17 8"></polyline>
+    <line x1="21" y1="12" x2="9" y2="12"></line>
+  </svg>
+</button>
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-container">
+    <div class="welcome-logo-section">
+      <div class="welcome-logo-left">
+        <img src="images/logo.png" alt="Logo" class="welcome-logo-img">
+      </div>
+      <div class="welcome-header-text">
+        <h1>Civil Service Exam Simulator</h1>
+        <p class="welcome-subtitle">Philippine Career Service • Professional Level</p>
+      </div>
+    </div>
+    
+    <div class="name-input-container">
+      <label for="playerName">Enter your name to begin:</label>
+      <input type="text" id="playerName" class="name-input" placeholder="e.g., Juan Dela Cruz" autocomplete="off">
+      <button id="startBtn" class="start-btn" disabled>▶ START EXAM</button>
+    </div>
+    
+    <div class="exam-info">
+      <div class="info-item">📚 4 Coverage Areas</div>
+      <div class="info-item">❓ 90+ Questions Each</div>
+      <div class="info-item">⏱️ 1 min per question</div>
+      <div class="info-item">🎯 80% to Pass</div>
+    </div>
+    <div class="developer-credit">Developed by: Justhin C. Narvasa</div>
+  </div>
+</div>
+<div class="exam-card" id="examApp">
+  <!-- COVERAGE SELECTION SCREEN (DASHBOARD) -->
+  <div id="coverageScreen" class="coverage-screen" style="display: none;">
+    <div class="coverage-header">
+      <div class="header-top">
+        <div class="header-brand">
+          <div class="user-greeting">
+            <h1>CIVIL SERVICE EXAM</h1>
+            <p>Welcome, <span id="playerNameDisplay"></span></p>
+          </div>
+        </div>
+      </div>
+      <p class="subtitle">Philippine Career Service • Professional Level Simulator</p>
+      <div class="badge-flag">CHOOSE YOUR COVERAGE</div>
+    </div>
+    <div class="coverage-grid">
+      <!-- Verbal Ability -->
+      <div class="coverage-card" data-coverage="verbal">
+  <div class="coverage-icon"><img src="images/book.png" 
+    alt="Verbal Ability Icon" class="coverage-img">
+  </div>
+        <h3>Verbal Ability</h3>
+        <ul>
+          <li>Grammar and correct usage</li>
+          <li>Vocabulary</li>
+          <li>Reading comprehension</li>
+          <li>Paragraph organization</li>
+        </ul>
+        <button class="select-coverage-btn">Select →</button>
+      </div>
+      <!-- Numerical Ability -->
+      <div class="coverage-card" data-coverage="numerical">
+      <div class="coverage-icon"><img src="images/calculator.png" 
+        alt="Numerical Ability Icon"class="coverage-img"></div>
+        <h3>Numerical Ability</h3>
+        <ul>
+          <li>Basic math</li>
+          <li>Word problems</li>
+          <li>Fractions, percentages, ratios</li>
+          <li>Statistics and simple algebra</li>
+        </ul>
+        <button class="select-coverage-btn">Select →</button>
+      </div>
+      <!-- Analytical Ability -->
+      <div class="coverage-card" data-coverage="analytical">
+  <div class="coverage-icon">
+    <img src="images/analytics.png" alt="Analytical Ability Icon" class="coverage-img">
+  </div>
+        <h3>Analytical Ability</h3>
+        <ul>
+          <li>Logic and syllogisms</li>
+          <li>Data interpretation</li>
+          <li>Identifying assumptions/conclusions</li>
+          <li>Pattern recognition and analogies</li>
+          <li>Direction and spatial reasoning</li>
+        </ul>
+        <button class="select-coverage-btn">Select →</button>
+      </div>
+      <!-- General Information -->
+      <div class="coverage-card" data-coverage="general">
+  <div class="coverage-icon"><img src="images/ph-flag.png" alt="Philippine Flag"class="ph-flag" ></div>
+        <h3>General Information</h3>
+        <ul>
+          <li>Philippine Constitution</li>
+          <li>Philippine history</li>
+          <li>Environment management</li>
+          <li>Current events</li>
+          <li>Ethics and values</li>
+        </ul>
+        <button class="select-coverage-btn">Select →</button>
+      </div>
+    </div>
+    <div class="coverage-footer">
+      <p>⚡ Each coverage contains 90+ exam-type questions. Answer all to get your rating.</p>
+    </div>
+    <div class="developer-credit">Developed by: Justhin C. Narvasa</div>
+  </div>
+
+  <!-- EXAM SCREEN (initially hidden) -->
+  <div id="examScreen" class="exam-screen" style="display: none;">
+    <div class="exam-header">
+      <button id="backBtnExam" class="back-arrow-btn">← Back</button>
+      <div class="title-section">
+        <h1>📋 CIVIL SERVICE EXAM</h1>
+        <p id="coverageNameDisplay">Loading...</p>
+      </div>
+      <div class="stats-panel">
+        <div class="stat"><span>⏱️ TIME</span><span class="stat-value" id="timerDisplay">60</span><span>s</span></div>
+        <div class="stat"><span>📋 ITEM</span><span class="stat-value" id="qCounter">0</span><span>/<span id="totalQ">0</span></span></div>
+        <div class="stat"><span>🏆 SCORE</span><span class="stat-value" id="scoreValue">0</span></div>
+      </div>
+    </div>
+
+    <div class="question-area">
+      <div class="category-badge" id="categoryTag">📚 SUBJECT</div>
+      <div class="question-text" id="questionText">Loading your exam...</div>
+      <div class="options-grid" id="optionsContainer"></div>
+    </div>
+
+    <div class="feedback-area">
+      <div class="feedback-message" id="feedbackMsg">✅ Select an answer to proceed</div>
+      <button class="next-btn" id="nextBtn" disabled>▶ NEXT QUESTION</button>
+    </div>
+    <div class="progress-footer">
+      ⚡ Simulated Civil Service Exam • Answer all items to get your rating
+    </div>
+    <div class="developer-credit">Developed by: Justhin C. Narvasa</div>
+  </div>
+</div>
+
+<!-- LOADING INDICATOR -->
+<div id="loadingIndicator" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 9999; justify-content: center; align-items: center; flex-direction: column;">
+  <div style="background: white; padding: 30px; border-radius: 15px; text-align: center;">
+    <div style="font-size: 40px; margin-bottom: 15px;">📚</div>
+    <div style="font-size: 20px; font-weight: bold;">Loading Questions...</div>
+    <div style="margin-top: 10px; color: #666;">Please wait</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
